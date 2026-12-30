@@ -107,8 +107,25 @@ export default function About() {
                 list you can read. The roll below it is the same data.
               </p>
             </div>
-            <div className="formula mt-14">
-              {`term bills   Σ ${studentRows.length} students        ${naira(totals.expected)}\nconfirmed    Σ ${payments.filter((p) => p.status === "completed").length} payments          ${naira(totals.collected)}\noutstanding  expected − collected  ${naira(totals.outstanding)}\ncollection   ${naira(totals.collected)} ÷ ${naira(totals.expected)}   ${pct(totals.rate)}`}
+            <div className="formula-list">
+              {[
+                ["Term bills", `Σ ${studentRows.length} students`, naira(totals.expected)],
+                [
+                  "Confirmed",
+                  `Σ ${payments.filter((p) => p.status === "completed").length} payments`,
+                  naira(totals.collected),
+                ],
+                ["Outstanding", "expected − collected", naira(totals.outstanding)],
+                ["Collection", "collected ÷ expected", pct(totals.rate)],
+              ].map(([label, math, value]) => (
+                <div className="formula-row" key={label}>
+                  <div>
+                    <div className="formula-label">{label}</div>
+                    <div className="formula-math">{math}</div>
+                  </div>
+                  <div className="formula-value">{value}</div>
+                </div>
+              ))}
             </div>
           </Card>
 
